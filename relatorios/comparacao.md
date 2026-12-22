@@ -2,6 +2,9 @@
 
 Exploratório retrospectivo em dados revisados; não valida desempenho em tempo real.
 
+Experimento v2 com Grid Search e XGBoost. O período de teste já foi consultado
+no experimento inicial: esta comparação não é uma confirmação final independente.
+
 Seleção feita pela validação, sem escolher novamente depois de ver o teste.
 
 | Semanas | Modelo | MAE validação | MAE teste | Superou ingênuo no teste? | Selecionado? |

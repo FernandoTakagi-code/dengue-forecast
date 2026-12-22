@@ -388,7 +388,7 @@
         "regressor__alpha": 1000.0
       },
       "mae_validacao_interna": 8.021653606564348,
-      "tempo_ajuste_segundos": 0.11,
+      "tempo_ajuste_segundos": 0.198,
       "combinacoes_avaliadas": 4,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -405,7 +405,7 @@
         "n_estimators": 100
       },
       "mae_validacao_interna": 7.993931010403817,
-      "tempo_ajuste_segundos": 4.487,
+      "tempo_ajuste_segundos": 4.796,
       "combinacoes_avaliadas": 8,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -421,7 +421,7 @@
         "regressor__gamma": 0.01
       },
       "mae_validacao_interna": 5.465425529078934,
-      "tempo_ajuste_segundos": 0.523,
+      "tempo_ajuste_segundos": 0.449,
       "combinacoes_avaliadas": 6,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -440,7 +440,7 @@
         "subsample": 1.0
       },
       "mae_validacao_interna": 7.574952443440755,
-      "tempo_ajuste_segundos": 1.402,
+      "tempo_ajuste_segundos": 1.052,
       "combinacoes_avaliadas": 8,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -454,7 +454,7 @@
         "regressor__alpha": 1000.0
       },
       "mae_validacao_interna": 8.361540409860744,
-      "tempo_ajuste_segundos": 0.082,
+      "tempo_ajuste_segundos": 0.07,
       "combinacoes_avaliadas": 4,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -471,7 +471,7 @@
         "n_estimators": 100
       },
       "mae_validacao_interna": 8.562565572807259,
-      "tempo_ajuste_segundos": 4.519,
+      "tempo_ajuste_segundos": 5.257,
       "combinacoes_avaliadas": 8,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -487,7 +487,7 @@
         "regressor__gamma": 0.01
       },
       "mae_validacao_interna": 5.556761983161998,
-      "tempo_ajuste_segundos": 0.46,
+      "tempo_ajuste_segundos": 0.483,
       "combinacoes_avaliadas": 6,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -506,7 +506,7 @@
         "subsample": 0.8
       },
       "mae_validacao_interna": 8.741931120554606,
-      "tempo_ajuste_segundos": 0.915,
+      "tempo_ajuste_segundos": 0.943,
       "combinacoes_avaliadas": 8,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -520,7 +520,7 @@
         "regressor__alpha": 1000.0
       },
       "mae_validacao_interna": 8.55487648792304,
-      "tempo_ajuste_segundos": 0.09,
+      "tempo_ajuste_segundos": 0.071,
       "combinacoes_avaliadas": 4,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -537,7 +537,7 @@
         "n_estimators": 100
       },
       "mae_validacao_interna": 8.971873981881695,
-      "tempo_ajuste_segundos": 4.441,
+      "tempo_ajuste_segundos": 4.706,
       "combinacoes_avaliadas": 8,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -553,7 +553,7 @@
         "regressor__gamma": 0.01
       },
       "mae_validacao_interna": 5.654152981164046,
-      "tempo_ajuste_segundos": 0.463,
+      "tempo_ajuste_segundos": 0.466,
       "combinacoes_avaliadas": 6,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",
@@ -572,7 +572,7 @@
         "subsample": 1.0
       },
       "mae_validacao_interna": 9.350740273793539,
-      "tempo_ajuste_segundos": 0.929,
+      "tempo_ajuste_segundos": 0.98,
       "combinacoes_avaliadas": 8,
       "janelas_internas": 3,
       "metodo": "GridSearchCV",

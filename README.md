@@ -1,139 +1,193 @@
-# dengue-forecast
+# Dengue Forecast · Mogi das Cruzes
 
-Previsões semanais de **casos notificados** de dengue para Mogi das Cruzes
-(IBGE **3530607**). Serviço Python/FastAPI independente da API Node.
+[![Testes e qualidade](https://github.com/FernandoTakagi-code/dengue-forecast/actions/workflows/verificacoes.yml/badge.svg)](https://github.com/FernandoTakagi-code/dengue-forecast/actions/workflows/verificacoes.yml)
 
-## Preparação
+Serviço de previsão de **casos notificados de dengue** para Mogi das Cruzes,
+IBGE **3530607**, nos horizontes de **2, 3 e 4 semanas**. Dados oficiais do
+InfoDengue, modelos em Python, FastAPI e integração com a API Node existente.
 
-Python 3.12 e Git. No PowerShell, dentro do repositório:
+O projeto usa arquivos `.py`, com código próprio e documentação em português,
+para executar no VS Code. Identificadores de bibliotecas e campos oficiais
+preservam seus contratos. Não há notebook nem painel visual nesta etapa.
 
-```powershell
-python -m venv .venv
-.venv/Scripts/python -m pip install -e '.[dev]'
-```
+## Resultado principal
 
-Com [uv](https://docs.astral.sh/uv/), alternativa reproduzível:
+**Os modelos selecionados pela validação não superaram o ingênuo no período de
+teste.** Por isso, repetir a última contagem elegível é o padrão do serviço.
+Os modelos treinados estão disponíveis no modo identificado como exploratório.
 
-```powershell
-uv sync --extra dev --locked
-```
+| Horizonte | Selecionado com Grid Search | MAE selecionado | MAE ingênuo |
+|---|---|---:|---:|
+| 2 semanas | Ridge | 32,29 | 27,34 |
+| 3 semanas | Ridge | 33,39 | 30,00 |
+| 4 semanas | Ridge | 34,34 | 31,35 |
 
-## Plano e critérios
+MAE é a média do tamanho do erro, em casos: menor é melhor. Alguns outros
+candidatos tiveram erros menores em determinados horizontes, mas não foram
+escolhidos pela validação. Selecioná-los depois de ver o teste comprometeria
+a independência da avaliação.
 
-1. Estrutura e documentação.
-2. Coleta do InfoDengue, inspeção dos campos e histórico datado.
-3. Referência ingênua: repetir o último valor conhecido.
-4. Comparar Ridge, Random Forest, SVR e XGBoost com Grid Search temporal,
-   separadamente em 2, 3 e 4 semanas.
-5. Salvar modelos e expor `POST /predict`.
-6. Testar dados, limites temporais e contrato HTTP.
-7. Integração com Node em branch separada, com tempo limite e erro controlado.
+Os [resultados completos](relatorios/comparacao.md) incluem todos os candidatos.
+O [JSON de auditoria](relatorios/comparacao.json) registra parâmetros, janelas,
+métricas por ano e em semanas altas. As previsões individuais estão em
+`relatorios/previsoes_teste.csv`. O experimento inicial com parâmetros fixos
+foi preservado em `relatorios/experimento_inicial/`.
 
-MAE é a média do tamanho do erro em casos; menor é melhor. Treino ajusta os
-parâmetros; validação escolhe o modelo; teste mede o resultado uma única vez.
-Nenhum embaralhamento temporal. Pré-processamento ajustado apenas no treino.
+## Dados reais e limitações
 
-## Atenção à disponibilidade histórica
+Fonte: [API pública do InfoDengue](https://info.dengue.mat.br/services/api), sem
+chave. A coleta de 22/12/2026 contém **885 semanas**, de 03/01/2010 a 13/12/2026.
+O alvo é `casos`, notificações por semana de início dos sintomas; não são
+necessariamente casos confirmados. Não usamos `casos_est` como alvo.
 
-Uma série baixada hoje contém revisões que podem não existir na data histórica
-da previsão. Atrasar as entradas e excluir semanas recentes **não elimina**
-essa limitação. Comparações com essa série serão identificadas como
-retrospectivas e exploratórias, sem alegar validação histórica em tempo real.
-Snapshots (cópias datadas) permitem auditoria e avaliação prospectiva futura.
+Contagens inválidas, duplicatas, municípios diferentes e lacunas semanais são
+recusados. Cada coleta preserva CSV original, URL, instante UTC e integridade
+SHA-256. O [relatório de exploração](relatorios/exploracao.json) publica cobertura,
+campos reais, nulos, pico e totais anuais. Dados brutos ficam fora do Git.
 
-O serviço não substitui avaliação epidemiológica nem gera alertas médicos.
-Não será declarada superioridade ao ingênuo sem evidência por horizonte.
+Por padrão, usamos apenas semanas encerradas há pelo menos quatro semanas.
+Na emissão da semana iniciada em 20/12/2026, as entradas vão até 15/11/2026.
+Os horizontes são relativos à **semana da emissão**, e não à última contagem.
 
-## Coleta e exploração
+**A fonte revisa o passado.** Sem versões históricas, não podemos provar quais
+valores estavam disponíveis na época. Esta avaliação é retrospectiva e
+exploratória; excluir semanas recentes não resolve as revisões antigas.
+A seleção de cópias por instante recusa revisões coletadas depois da emissão.
 
-```powershell
-.venv/Scripts/python -m previsao_dengue coletar
-.venv/Scripts/python -m pytest -q
-```
+O teste de 2025–2026 já havia sido consultado antes da ampliação com Grid Search
+e XGBoost. O relatório marca `teste_final_intocado=false`: a nova comparação
+não é uma confirmação final independente. O próximo passo científico é acumular
+previsões prospectivas e avaliar resultados ainda não vistos.
 
-O comando cria uma cópia datada em `data/raw/` e um relatório publicável em
-`relatorios/exploracao.json`. A coleta de 22/12/2026 contém 885 semanas, de
-03/01/2010 a 13/12/2026. A regra de atraso utiliza contagens até 15/11/2026.
-Esses valores descrevem essa coleta; novas consultas podem conter revisões.
+## Executar no VS Code
 
-Veja [arquitetura](docs/arquitetura.md) e [metodologia dos dados](docs/dados.md).
-
-## Referência ingênua
-
-```powershell
-$copia = (Get-ChildItem data/raw -Directory | Sort-Object Name | Select-Object -Last 1).FullName
-.venv/Scripts/python -m previsao_dengue referencia --copia $copia
-```
-
-O resultado fica em `relatorios/referencia.json`. Os horizontes são contados a
-partir da semana da emissão. A contagem repetida respeita o atraso de quatro
-semanas, além do encerramento da semana. As entradas usam contagens defasadas,
-médias móveis anteriores ao corte e sazonalidade conhecida pelo calendário.
-
-## Treinamento e comparação
+Pré-requisitos: Git e [uv](https://docs.astral.sh/uv/getting-started/installation/)
+ou Python 3.12. O uv pode gerenciar o Python e fixa as dependências com `uv.lock`.
+No terminal, dentro deste repositório:
 
 ```powershell
-.venv/Scripts/python -m previsao_dengue treinar --copia $copia
-# Ou, no terminal do VS Code, usar a coleta mais recente:
-.venv/Scripts/python scripts/treinar_modelos.py
-```
-
-Veja [os resultados reais](relatorios/comparacao.md) e o
-[protocolo de avaliação](docs/avaliacao.md). `relatorios/comparacao.json` inclui
-auditoria das janelas e métricas por ano; `previsoes_teste.csv` permite conferir
-cada erro. `artifacts/previsao.joblib` guarda o modelo selecionado por horizonte,
-o histórico da coleta e a versão das bibliotecas. É gerado localmente e não é
-enviado ao GitHub.
-
-### Executar no VS Code
-
-Abra esta pasta, selecione o interpretador `.venv/Scripts/python.exe` e use
-**Terminal → Executar Tarefa**. As tarefas de coleta, treino com Grid Search,
-testes e API estão em `.vscode/tasks.json`. Não há notebook: o experimento
-executa os mesmos módulos Python utilizados pelo serviço.
-
-O ajuste dos parâmetros está em `aplicacao/ajuste_modelos.py`; a comparação e
-o salvamento estão em `aplicacao/treinamento.py`. Um `Pipeline` mantém a
-normalização junto ao modelo, evitando ajustar a escala com a validação.
-
-As versões exatas estão em `uv.lock`. NumPy fica abaixo de 2.4 por compatibilidade
-com as operações temporais de pandas 2.x; os testes tratam avisos de descontinuação
-como falhas para detectar mudanças de comportamento.
-
-## API de previsão
-
-Após coletar e treinar:
-
-```powershell
+uv sync --locked --extra dev
+.venv/Scripts/python -m previsao_dengue atualizar
 .venv/Scripts/python -m uvicorn previsao_dengue.api.servidor:aplicacao --reload --port 8000
 ```
 
-- `GET /health`: processo ativo, mesmo sem modelo.
-- `GET /ready`: verifica artefato, atualização e histórico; 503 se indisponível.
-- `POST /predict`: previsão das próximas 2, 3 e 4 semanas.
-- `GET /modelos`: relatório completo da avaliação.
-- `GET /docs`: documentação interativa do contrato HTTP.
+Em Linux/macOS, use `.venv/bin/python`. Sem uv, crie um ambiente com
+`python -m venv .venv` e instale com `.venv/Scripts/python -m pip install -e '.[dev]'`;
+essa alternativa respeita os intervalos do pacote, mas não aplica o lock exato.
+
+No VS Code, selecione o interpretador `.venv/Scripts/python.exe` para análise do
+código. **Terminal → Executar Tarefa** oferece coleta, treinamento, testes e API.
+As tarefas usam o Python local do projeto; nenhuma skill extra é necessária.
+
+### Executar cada etapa separadamente
 
 ```powershell
-$pedido = @{ codigo_ibge = 3530607; horizontes = @(2, 3, 4); modo = 'referencia' } | ConvertTo-Json
+.venv/Scripts/python -m previsao_dengue coletar
+$copia = (Get-ChildItem data/raw -Directory | Sort-Object Name | Select-Object -Last 1).FullName
+.venv/Scripts/python -m previsao_dengue referencia --copia $copia
+.venv/Scripts/python scripts/treinar_modelos.py
+.venv/Scripts/python -m pytest -q -W error::DeprecationWarning
+.venv/Scripts/ruff check src tests scripts
+```
+
+`atualizar` reúne coleta, exploração, referência e treinamento. O treinamento
+salva `artifacts/previsao.joblib`, contendo a seleção por horizonte, histórico,
+metadados e relatório. O binário não vai ao Git; é gerado localmente.
+
+## Modelagem e avaliação
+
+- **Ingênuo:** repete a última contagem elegível, referência mínima.
+- **Ridge:** regressão linear regularizada com normalização.
+- **Random Forest:** combinação de árvores para regressão.
+- **SVR RBF:** versão da SVM para prever números.
+- **XGBoost:** árvores construídas sucessivamente para corrigir erros.
+
+Grid Search testa todas as combinações de uma grade definida no código.
+Usa apenas desenvolvimento anterior a 2023, com três divisões temporais e
+intervalo de expurgo para os alvos maturarem. Os parâmetros ajustados seguem
+para quatro janelas de validação em 2023–2024; o menor MAE agregado seleciona
+um modelo por horizonte. O período de teste começa em 05/01/2025.
+
+Normalização é ajustada dentro do treino, em um `Pipeline`. Não embaralhamos
+semanas e não usamos clima futuro. Após congelar métricas, reajustamos os
+selecionados com alvos maturados para gerar o artefato operacional, sem
+recalcular o teste com esse novo ajuste. Veja o [protocolo](docs/avaliacao.md).
+
+## API
+
+Documentação interativa: `http://localhost:8000/docs`.
+
+| Rota | Finalidade |
+|---|---|
+| `GET /health` | Verificar se o processo está ativo |
+| `GET /ready` | Verificar modelo, atualização e cobertura |
+| `POST /predict` | Prever as próximas semanas |
+| `GET /modelos` | Consultar métricas e limitações |
+
+```powershell
+$pedido = @{ codigo_ibge = 3530607; horizontes = @(2,3,4); modo = 'referencia' } | ConvertTo-Json
 Invoke-RestMethod http://localhost:8000/predict -Method Post -ContentType application/json -Body $pedido
 ```
 
-`referencia` é o padrão, pois os modelos selecionados ainda não comprovaram
-superioridade. `exploratorio` usa a seleção da validação e identifica essa
-limitação na resposta. O serviço informa semana de emissão, semana-alvo, coleta,
-última semana de entrada e versão do modelo. Não fornece intervalos de confiança
-não calculados. Entrada inválida retorna 422; modelo ausente, dados insuficientes
-ou coleta com mais de 14 dias retornam 503, sem previsão fictícia.
+`referencia` é o padrão; `exploratorio` usa os modelos selecionados. A resposta
+informa emissão, coleta, última semana de entrada, semanas previstas e versão do
+artefato. São estimativas pontuais, sem intervalos de confiança não calculados.
+Entrada inválida retorna 422. Artefato ausente, cobertura insuficiente ou coleta
+com mais de 14 dias retornam 503. Nenhuma previsão fictícia é devolvida.
 
-`CAMINHO_MODELO` pode definir o artefato local. Nenhum caminho é recebido via HTTP.
+`CAMINHO_MODELO` configura o artefato local; caminhos não são recebidos via HTTP.
+Carregue somente artefatos produzidos por código confiável: joblib pode executar
+código durante a leitura de arquivos maliciosos.
 
-## Segurança e Git
+## Arquitetura
 
-Dados brutos, modelos binários, `.env` e dependências locais ficam fora do Git.
-Somente agregados municipais públicos; nenhuma chave é necessária para a API
-pública do InfoDengue. Use exclusivamente artefatos de modelo produzidos por
-este projeto: carregar arquivos joblib de terceiros pode executar código.
+```text
+src/previsao_dengue/
+├── dominio/          regras de semanas e referência ingênua
+├── aplicacao/        preparação, Grid Search, treinamento e previsão
+├── infraestrutura/  fonte oficial e carregamento do artefato
+└── api/              contrato e rotas FastAPI
+scripts/              entradas para treino e hospedagem
+tests/                verificações sem internet nem banco
+relatorios/           evidências dos experimentos reais
+docs/                 decisões, metodologia e operação
+.vscode/              tarefas e configuração do editor
+```
 
-Commits pequenos em Conventional Commits (`feat`, `test`, `docs`, `fix`).
-Integração Node nunca deve ser mesclada na `main` sem aprovação.
+Arquitetura em camadas: regras temporais independentes do HTTP, aplicação
+organizando os casos de uso e adaptadores para a fonte e os arquivos.
+A [API Node](https://github.com/FernandoTakagi-code/dengue-alert-api/tree/feat/integracao-previsao-dengue)
+continua com banco, histórico e alertas. Sua integração usa tempo limite,
+validação da resposta e erro 503 controlado. A branch não foi mesclada na `main`.
+
+## Testes, publicação e continuidade
+
+Há 34 testes Python e 10 na integração Node. Os testes cobrem dados inválidos,
+integridade, limite temporal, contratos HTTP, dados antigos e indisponibilidade.
+O GitHub Actions executa as verificações e constrói a imagem Docker. A chamada
+Node → FastAPI com o artefato real também foi verificada localmente.
+
+```powershell
+docker compose up --build -d
+```
+
+O Compose coleta e treina na inicialização e preserva dados e modelo em volumes.
+Isso depende de Docker instalado. Consulte o [guia de publicação](docs/publicacao.md)
+para atualização periódica, prontidão e integração. **Não há hospedagem pública
+configurada nesta entrega.** O painel visual ficou para uma etapa posterior.
+
+`.env`, chaves, dados brutos, dependências locais e binários de modelo são
+ignorados pelo Git. NumPy fica abaixo de 2.4 por compatibilidade com pandas 2.x;
+as versões exatas estão em `uv.lock`.
+
+## Leitura complementar
+
+- [Arquitetura e decisões](docs/arquitetura.md)
+- [Dados e disponibilidade histórica](docs/dados.md)
+- [Protocolo de avaliação](docs/avaliacao.md)
+- [Testes](docs/testes.md)
+- [Publicação e execução](docs/publicacao.md)
+- [Fluxo completo e cinco perguntas de entrevista](docs/entrevista.md)
+
+Este projeto não substitui avaliação epidemiológica. Superioridade em tempo real
+e impacto sobre decisões de saúde ainda não foram demonstrados.
