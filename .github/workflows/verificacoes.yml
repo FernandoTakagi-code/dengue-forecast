@@ -26,3 +26,42 @@ jobs:
         run: uv run --no-sync ruff check src tests scripts
       - name: Executar testes sem internet e sem banco
         run: uv run --no-sync pytest -q -W error::DeprecationWarning
+
+  verificar-conteiner:
+    name: Construir e verificar imagem Docker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter codigo
+        uses: actions/checkout@v4
+      - name: Construir imagem
+        run: docker build -t dengue-forecast:teste .
+      - name: Conferir bibliotecas e comando de treinamento
+        run: docker run --rm dengue-forecast:teste python -m previsao_dengue --help
+      - name: Iniciar API sem artefato
+        run: docker run -d --name previsao-teste -p 8000:8000 dengue-forecast:teste
+      - name: Verificar processo e indisponibilidade controlada
+        shell: python
+        run: |
+          import json
+          import time
+          import urllib.error
+          import urllib.request
+          for tentativa in range(30):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2) as resposta:
+                      assert resposta.status == 200
+                  break
+              except (OSError, urllib.error.URLError):
+                  time.sleep(1)
+          else:
+              raise RuntimeError('Contêiner não iniciou')
+          pedido = urllib.request.Request('http://127.0.0.1:8000/predict', data=b'{}', headers={'Content-Type': 'application/json'})
+          try:
+              urllib.request.urlopen(pedido, timeout=5)
+              raise AssertionError('Não deveria prever sem artefato')
+          except urllib.error.HTTPError as erro:
+              assert erro.code == 503
+              assert json.load(erro)['codigo'] == 'PREVISAO_INDISPONIVEL'
+      - name: Exibir registros se falhar
+        if: failure()
+        run: docker logs previsao-teste

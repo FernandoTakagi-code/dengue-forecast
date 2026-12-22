@@ -1,0 +1,15 @@
+.git
+.venv
+.vscode
+**/__pycache__
+**/*.egg-info
+.pytest_cache
+.ruff_cache
+.env
+.env.*
+data
+artifacts
+relatorios
+tests
+docs
+*.log

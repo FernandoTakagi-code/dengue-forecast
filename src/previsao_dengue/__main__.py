@@ -22,6 +22,10 @@ def executar() -> None:
     treino.add_argument("--copia", type=Path, required=True)
     treino.add_argument("--pasta-relatorios", type=Path, default=Path("relatorios"))
     treino.add_argument("--pasta-artefatos", type=Path, default=Path("artifacts"))
+    atualizar = comandos.add_parser("atualizar", help="Coletar, avaliar referência e treinar")
+    atualizar.add_argument("--pasta-dados", type=Path, default=Path("data"))
+    atualizar.add_argument("--pasta-relatorios", type=Path, default=Path("relatorios"))
+    atualizar.add_argument("--pasta-artefatos", type=Path, default=Path("artifacts"))
     argumentos = analisador.parse_args()
     if argumentos.comando == "coletar":
         pasta = coletar_historico(argumentos.pasta_dados, argumentos.ano_inicial)
@@ -39,6 +43,12 @@ def executar() -> None:
         for linha in resultado["resultados"]:
             print(f"{linha['horizonte_semanas']} semanas | {linha['modelo']} | "
                   f"MAE teste: {linha['mae_teste']:.2f}")
+    elif argumentos.comando == "atualizar":
+        pasta = coletar_historico(argumentos.pasta_dados)
+        explorar_historico(pasta, argumentos.pasta_relatorios)
+        avaliar_referencia(pasta, argumentos.pasta_relatorios)
+        treinar_e_comparar(pasta, argumentos.pasta_relatorios, argumentos.pasta_artefatos)
+        print("Dados e artefato atualizados. Modelos avançados continuam exploratórios.")
 
 
 if __name__ == "__main__":

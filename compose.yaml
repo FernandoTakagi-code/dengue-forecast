@@ -1,0 +1,16 @@
+services:
+  previsao:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ATUALIZAR_AO_INICIAR: "1"
+      PORT: "8000"
+    volumes:
+      - historico:/aplicacao/data
+      - modelos:/aplicacao/artifacts
+    restart: unless-stopped
+
+volumes:
+  historico:
+  modelos:
