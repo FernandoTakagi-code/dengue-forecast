@@ -100,6 +100,34 @@ As versões exatas estão em `uv.lock`. NumPy fica abaixo de 2.4 por compatibili
 com as operações temporais de pandas 2.x; os testes tratam avisos de descontinuação
 como falhas para detectar mudanças de comportamento.
 
+## API de previsão
+
+Após coletar e treinar:
+
+```powershell
+.venv/Scripts/python -m uvicorn previsao_dengue.api.servidor:aplicacao --reload --port 8000
+```
+
+- `GET /health`: processo ativo, mesmo sem modelo.
+- `GET /ready`: verifica artefato, atualização e histórico; 503 se indisponível.
+- `POST /predict`: previsão das próximas 2, 3 e 4 semanas.
+- `GET /modelos`: relatório completo da avaliação.
+- `GET /docs`: documentação interativa do contrato HTTP.
+
+```powershell
+$pedido = @{ codigo_ibge = 3530607; horizontes = @(2, 3, 4); modo = 'referencia' } | ConvertTo-Json
+Invoke-RestMethod http://localhost:8000/predict -Method Post -ContentType application/json -Body $pedido
+```
+
+`referencia` é o padrão, pois os modelos selecionados ainda não comprovaram
+superioridade. `exploratorio` usa a seleção da validação e identifica essa
+limitação na resposta. O serviço informa semana de emissão, semana-alvo, coleta,
+última semana de entrada e versão do modelo. Não fornece intervalos de confiança
+não calculados. Entrada inválida retorna 422; modelo ausente, dados insuficientes
+ou coleta com mais de 14 dias retornam 503, sem previsão fictícia.
+
+`CAMINHO_MODELO` pode definir o artefato local. Nenhum caminho é recebido via HTTP.
+
 ## Segurança e Git
 
 Dados brutos, modelos binários, `.env` e dependências locais ficam fora do Git.
