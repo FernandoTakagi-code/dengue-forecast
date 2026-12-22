@@ -1,0 +1,54 @@
+# dengue-forecast
+
+Previsões semanais de **casos notificados** de dengue para Mogi das Cruzes
+(IBGE **3530607**). Serviço Python/FastAPI independente da API Node.
+
+## Preparação
+
+Python 3.12 e Git. No PowerShell, dentro do repositório:
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python -m pip install -e '.[dev]'
+```
+
+Com [uv](https://docs.astral.sh/uv/), alternativa reproduzível:
+
+```powershell
+uv sync --extra dev --locked
+```
+
+## Plano e critérios
+
+1. Estrutura e documentação.
+2. Coleta do InfoDengue, inspeção dos campos e histórico datado.
+3. Referência ingênua: repetir o último valor conhecido.
+4. Comparar Ridge, Random Forest e SVR, separadamente em 2, 3 e 4 semanas.
+5. Salvar modelos e expor `POST /predict`.
+6. Testar dados, limites temporais e contrato HTTP.
+7. Integração com Node em branch separada, com tempo limite e erro controlado.
+
+MAE é a média do tamanho do erro em casos; menor é melhor. Treino ajusta os
+parâmetros; validação escolhe o modelo; teste mede o resultado uma única vez.
+Nenhum embaralhamento temporal. Pré-processamento ajustado apenas no treino.
+
+## Atenção à disponibilidade histórica
+
+Uma série baixada hoje contém revisões que podem não existir na data histórica
+da previsão. Atrasar as entradas e excluir semanas recentes **não elimina**
+essa limitação. Comparações com essa série serão identificadas como
+retrospectivas e exploratórias, sem alegar validação histórica em tempo real.
+Snapshots (cópias datadas) permitem auditoria e avaliação prospectiva futura.
+
+O serviço não substitui avaliação epidemiológica nem gera alertas médicos.
+Não será declarada superioridade ao ingênuo sem evidência por horizonte.
+
+## Segurança e Git
+
+Dados brutos, modelos binários, `.env` e dependências locais ficam fora do Git.
+Somente agregados municipais públicos; nenhuma chave é necessária para a API
+pública do InfoDengue. Use exclusivamente artefatos de modelo produzidos por
+este projeto: carregar arquivos joblib de terceiros pode executar código.
+
+Commits pequenos em Conventional Commits (`feat`, `test`, `docs`, `fix`).
+Integração Node nunca deve ser mesclada na `main` sem aprovação.
