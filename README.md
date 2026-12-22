@@ -57,6 +57,18 @@ Esses valores descrevem essa coleta; novas consultas podem conter revisões.
 
 Veja [arquitetura](docs/arquitetura.md) e [metodologia dos dados](docs/dados.md).
 
+## Referência ingênua
+
+```powershell
+$copia = (Get-ChildItem data/raw -Directory | Sort-Object Name | Select-Object -Last 1).FullName
+.venv/Scripts/python -m previsao_dengue referencia --copia $copia
+```
+
+O resultado fica em `relatorios/referencia.json`. Os horizontes são contados a
+partir da semana da emissão. A contagem repetida respeita o atraso de quatro
+semanas, além do encerramento da semana. As entradas usam contagens defasadas,
+médias móveis anteriores ao corte e sazonalidade conhecida pelo calendário.
+
 ## Segurança e Git
 
 Dados brutos, modelos binários, `.env` e dependências locais ficam fora do Git.

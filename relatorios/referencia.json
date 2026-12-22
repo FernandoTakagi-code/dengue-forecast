@@ -1,0 +1,22 @@
+{
+  "natureza": "Exploratório em série revisada; não comprova disponibilidade histórica.",
+  "inicio_teste": "2025-01-05",
+  "fim_emissoes_teste": "2026-10-18",
+  "resultados": [
+    {
+      "horizonte_semanas": 2,
+      "semanas_avaliadas": 94,
+      "mae_ingenuo": 27.340425531914892
+    },
+    {
+      "horizonte_semanas": 3,
+      "semanas_avaliadas": 94,
+      "mae_ingenuo": 30.0
+    },
+    {
+      "horizonte_semanas": 4,
+      "semanas_avaliadas": 94,
+      "mae_ingenuo": 31.351063829787233
+    }
+  ]
+}
