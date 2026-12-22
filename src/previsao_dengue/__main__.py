@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from previsao_dengue.aplicacao.referencia import avaliar_referencia
+from previsao_dengue.aplicacao.treinamento import treinar_e_comparar
 from previsao_dengue.infraestrutura.fonte_infodengue import coletar_historico, explorar_historico
 
 
@@ -17,6 +18,10 @@ def executar() -> None:
     referencia = comandos.add_parser("referencia", help="Avaliar a repetição do último valor")
     referencia.add_argument("--copia", type=Path, required=True)
     referencia.add_argument("--pasta-relatorios", type=Path, default=Path("relatorios"))
+    treino = comandos.add_parser("treinar", help="Comparar modelos e salvar o selecionado")
+    treino.add_argument("--copia", type=Path, required=True)
+    treino.add_argument("--pasta-relatorios", type=Path, default=Path("relatorios"))
+    treino.add_argument("--pasta-artefatos", type=Path, default=Path("artifacts"))
     argumentos = analisador.parse_args()
     if argumentos.comando == "coletar":
         pasta = coletar_historico(argumentos.pasta_dados, argumentos.ano_inicial)
@@ -27,6 +32,13 @@ def executar() -> None:
         print(f"Última semana utilizável: {resumo['ultima_semana_utilizavel']}")
     elif argumentos.comando == "referencia":
         print(avaliar_referencia(argumentos.copia, argumentos.pasta_relatorios))
+    elif argumentos.comando == "treinar":
+        resultado = treinar_e_comparar(
+            argumentos.copia, argumentos.pasta_relatorios, argumentos.pasta_artefatos
+        )
+        for linha in resultado["resultados"]:
+            print(f"{linha['horizonte_semanas']} semanas | {linha['modelo']} | "
+                  f"MAE teste: {linha['mae_teste']:.2f}")
 
 
 if __name__ == "__main__":

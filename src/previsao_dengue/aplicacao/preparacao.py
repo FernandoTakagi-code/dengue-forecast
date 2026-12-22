@@ -18,11 +18,13 @@ def preparar_entradas(
     serie = historico.set_index("semana")["casos"].astype(float)
     cortes = pd.DatetimeIndex([
         ultima_semana_utilizavel(emissao.date(), atraso_semanas) for emissao in emissoes
-    ])
+    ]).as_unit("ns")
     entradas = pd.DataFrame(index=emissoes)
     entradas.index.name = "emissao"
     for atraso in DEFASAGENS:
-        semanas_consultadas = cortes if atraso == 0 else cortes - pd.Timedelta(weeks=atraso)
+        semanas_consultadas = cortes.to_numpy(dtype="datetime64[ns]") - np.timedelta64(
+            atraso * 7, "D"
+        )
         entradas[f"casos_atraso_{atraso}"] = serie.reindex(
             semanas_consultadas
         ).to_numpy()

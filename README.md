@@ -69,6 +69,19 @@ partir da semana da emissão. A contagem repetida respeita o atraso de quatro
 semanas, além do encerramento da semana. As entradas usam contagens defasadas,
 médias móveis anteriores ao corte e sazonalidade conhecida pelo calendário.
 
+## Treinamento e comparação
+
+```powershell
+.venv/Scripts/python -m previsao_dengue treinar --copia $copia
+```
+
+Veja [os resultados reais](relatorios/comparacao.md) e o
+[protocolo de avaliação](docs/avaliacao.md). `relatorios/comparacao.json` inclui
+auditoria das janelas e métricas por ano; `previsoes_teste.csv` permite conferir
+cada erro. `artifacts/previsao.joblib` guarda o modelo selecionado por horizonte,
+o histórico da coleta e a versão das bibliotecas. É gerado localmente e não é
+enviado ao GitHub.
+
 ## Segurança e Git
 
 Dados brutos, modelos binários, `.env` e dependências locais ficam fora do Git.
