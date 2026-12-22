@@ -11,35 +11,18 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.base import clone
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVR
 
 from previsao_dengue import HORIZONTES
+from previsao_dengue.aplicacao.ajuste_modelos import ajustar_modelos
 from previsao_dengue.aplicacao.preparacao import COLUNAS_ENTRADA, preparar_exemplos
 from previsao_dengue.aplicacao.referencia import INICIO_TESTE
-from previsao_dengue.dominio.modelo_ingenuo import ModeloIngenuo
 from previsao_dengue.dominio.semanas import ultima_semana_utilizavel
 from previsao_dengue.infraestrutura.fonte_infodengue import carregar_copia
 
 JANELAS_VALIDACAO = pd.to_datetime([
     "2023-01-01", "2023-07-02", "2024-01-07", "2024-07-07", "2025-01-05"
 ])
-
-
-def criar_modelos() -> dict:
-    """Configurações definidas antes de consultar o teste; sem busca no teste."""
-    return {
-        "ingenuo": ModeloIngenuo(),
-        "ridge": make_pipeline(StandardScaler(), Ridge(alpha=10.0)),
-        "floresta_aleatoria": RandomForestRegressor(
-            n_estimators=200, min_samples_leaf=5, max_features=0.8, random_state=42, n_jobs=1
-        ),
-        "svr": make_pipeline(StandardScaler(), SVR(C=100.0, epsilon=1.0, kernel="rbf")),
-    }
 
 
 def separar_treino(exemplos: pd.DataFrame, inicio_avaliacao: pd.Timestamp) -> pd.DataFrame:
@@ -59,15 +42,19 @@ def treinar_e_comparar(pasta_copia: Path, pasta_relatorios: Path, pasta_artefato
     coleta = datetime.fromisoformat(metadados["coletado_em"])
     corte = pd.Timestamp(ultima_semana_utilizavel(coleta.date()))
     fim_teste = corte - pd.Timedelta(weeks=max(HORIZONTES))
-    resultados, auditoria, erros_detalhados = [], [], []
+    resultados, auditoria, erros_detalhados, ajustes = [], [], [], []
     modelos_finais = {}
     for horizonte in HORIZONTES:
+        print(f"Ajustando modelos para {horizonte} semanas...", flush=True)
         exemplos = preparar_exemplos(historico, horizonte)
         teste = exemplos.loc[(exemplos.index >= INICIO_TESTE) & (exemplos.index <= fim_teste)]
         treino_pre_teste = separar_treino(exemplos, INICIO_TESTE)
         if len(teste) < 26 or len(treino_pre_teste) < 104:
             raise ValueError("Histórico insuficiente para os períodos fixados de avaliação.")
-        erros_validacao = {nome: [] for nome in criar_modelos()}
+        desenvolvimento = separar_treino(exemplos, JANELAS_VALIDACAO[0])
+        prototipos, auditoria_ajuste = ajustar_modelos(desenvolvimento, horizonte)
+        ajustes.extend(auditoria_ajuste)
+        erros_validacao = {nome: [] for nome in prototipos}
         for inicio, fim in pairwise(JANELAS_VALIDACAO):
             treino = separar_treino(exemplos, inicio)
             validacao = exemplos.loc[
@@ -83,14 +70,14 @@ def treinar_e_comparar(pasta_copia: Path, pasta_relatorios: Path, pasta_artefato
                 "ultimo_alvo_disponivel_em": str(treino["alvo_disponivel_em"].max().date()),
                 "exemplos_treino": len(treino), "exemplos_validacao": len(validacao),
             })
-            for nome, prototipo in criar_modelos().items():
+            for nome, prototipo in prototipos.items():
                 modelo = clone(prototipo).fit(treino[COLUNAS_ENTRADA], treino["alvo"])
                 erros = np.abs(validacao["alvo"].to_numpy() - limitar_previsoes(modelo, validacao))
                 erros_validacao[nome].extend(erros.tolist())
         medias_validacao = {nome: float(np.mean(erros)) for nome, erros in erros_validacao.items()}
         escolhido = min(medias_validacao, key=medias_validacao.get)
         resultados_horizonte = []
-        for nome, prototipo in criar_modelos().items():
+        for nome, prototipo in prototipos.items():
             modelo = clone(prototipo).fit(
                 treino_pre_teste[COLUNAS_ENTRADA], treino_pre_teste["alvo"]
             )
@@ -129,20 +116,23 @@ def treinar_e_comparar(pasta_copia: Path, pasta_relatorios: Path, pasta_artefato
         treino_final = exemplos.loc[exemplos["semana_alvo"] <= corte]
         modelos_finais[horizonte] = {
             "nome": escolhido,
-            "modelo": clone(criar_modelos()[escolhido]).fit(
+            "modelo": clone(prototipos[escolhido]).fit(
                 treino_final[COLUNAS_ENTRADA], treino_final["alvo"]
             ),
             "ultimo_alvo_treino": str(treino_final["semana_alvo"].max().date()),
         }
     relatorio = {
         "natureza": "Exploratório retrospectivo em dados revisados; não valida desempenho em tempo real.",
+        "experimento": "v2: ajuste temporal e XGBoost após inspeção do experimento inicial",
+        "teste_final_intocado": False,
+        "motivo": "O período 2025–2026 já foi consultado no experimento inicial preservado.",
         "disponibilidade_historica_comprovada": False,
         "coletado_em": metadados["coletado_em"], "sha256_fonte": metadados["sha256"],
         "inicio_teste": str(INICIO_TESTE.date()), "fim_emissoes_teste": str(fim_teste.date()),
         "atraso_semanas": 4, "semente": 42, "versao_sklearn": sklearn.__version__,
         "criterio_selecao": "Menor MAE agregado nas quatro janelas de validação; teste não seleciona.",
         "padrao_servico": "ingenuo; modelos selecionados disponíveis somente no modo exploratório",
-        "resultados": resultados, "janelas": auditoria,
+        "resultados": resultados, "janelas": auditoria, "ajuste_parametros": ajustes,
     }
     pasta_relatorios.mkdir(parents=True, exist_ok=True)
     (pasta_relatorios / "comparacao.json").write_text(
@@ -151,6 +141,8 @@ def treinar_e_comparar(pasta_copia: Path, pasta_relatorios: Path, pasta_artefato
     pd.DataFrame(erros_detalhados).to_csv(pasta_relatorios / "previsoes_teste.csv", index=False)
     tabela = [
         "# Comparação de modelos", "", relatorio["natureza"], "",
+        "Experimento v2 com Grid Search e XGBoost. O período de teste já foi consultado",
+        "no experimento inicial: esta comparação não é uma confirmação final independente.", "",
         "Seleção feita pela validação, sem escolher novamente depois de ver o teste.", "",
         "| Semanas | Modelo | MAE validação | MAE teste | Superou ingênuo no teste? | Selecionado? |",
         "|---|---|---:|---:|---|---|",

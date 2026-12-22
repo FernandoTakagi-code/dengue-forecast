@@ -1,5 +1,8 @@
 {
   "natureza": "Exploratório retrospectivo em dados revisados; não valida desempenho em tempo real.",
+  "experimento": "v2: ajuste temporal e XGBoost após inspeção do experimento inicial",
+  "teste_final_intocado": false,
+  "motivo": "O período 2025–2026 já foi consultado no experimento inicial preservado.",
   "disponibilidade_historica_comprovada": false,
   "coletado_em": "2026-12-22T20:59:31.330638+00:00",
   "sha256_fonte": "2d24ee199003274af0743b8253a7d8197c54ea6db521de1beaef2f92b5789e68",
@@ -31,53 +34,70 @@
     {
       "horizonte_semanas": 2,
       "modelo": "ridge",
-      "mae_validacao": 300.6399615786422,
-      "mae_teste": 34.645988014801446,
+      "mae_validacao": 265.4454709853501,
+      "mae_teste": 32.28677625331697,
       "semanas_teste": 94,
       "selecionado_na_validacao": true,
-      "mae_semanas_altas": 86.41020648409963,
+      "mae_semanas_altas": 74.935492576969,
       "limiar_semanas_altas": 37.0,
       "quantidade_semanas_altas": 23,
       "mae_por_ano": {
-        "2025": 47.639391874165696,
-        "2026": 18.558916569874285
+        "2025": 39.72633112077806,
+        "2026": 23.07589879836516
       },
       "superou_ingenuo_no_teste": false,
-      "reducao_mae_percentual": -26.72073437320374
+      "reducao_mae_percentual": -18.091710809797494
     },
     {
       "horizonte_semanas": 2,
       "modelo": "floresta_aleatoria",
-      "mae_validacao": 307.4505936079677,
-      "mae_teste": 36.10897343285749,
+      "mae_validacao": 304.9467903558698,
+      "mae_teste": 35.87745547307549,
       "semanas_teste": 94,
       "selecionado_na_validacao": false,
-      "mae_semanas_altas": 113.0378296163424,
+      "mae_semanas_altas": 118.0043842483297,
       "limiar_semanas_altas": 37.0,
       "quantidade_semanas_altas": 23,
       "mae_por_ano": {
-        "2025": 55.745024037746546,
-        "2026": 11.797672683947214
+        "2025": 55.750877986985905,
+        "2026": 11.27226569394832
       },
       "superou_ingenuo_no_teste": false,
-      "reducao_mae_percentual": -32.07173162212467
+      "reducao_mae_percentual": -31.22493441513994
     },
     {
       "horizonte_semanas": 2,
       "modelo": "svr",
-      "mae_validacao": 331.38233373701553,
-      "mae_teste": 21.53250684814945,
+      "mae_validacao": 313.7675228543154,
+      "mae_teste": 28.08811057769157,
       "semanas_teste": 94,
       "selecionado_na_validacao": false,
-      "mae_semanas_altas": 44.04003997918493,
+      "mae_semanas_altas": 74.58959657956258,
       "limiar_semanas_altas": 37.0,
       "quantidade_semanas_altas": 23,
       "mae_por_ano": {
-        "2025": 33.956686311460416,
-        "2026": 6.150189417383496
+        "2025": 42.332391571940676,
+        "2026": 10.45233410862124
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -2.7347235137357067
+    },
+    {
+      "horizonte_semanas": 2,
+      "modelo": "xgboost",
+      "mae_validacao": 310.32957989278464,
+      "mae_teste": 19.518817901611328,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 58.93165629843007,
+      "limiar_semanas_altas": 37.0,
+      "quantidade_semanas_altas": 23,
+      "mae_por_ano": {
+        "2025": 29.649288104130672,
+        "2026": 6.976326488313221
       },
       "superou_ingenuo_no_teste": true,
-      "reducao_mae_percentual": 21.242971061243257
+      "reducao_mae_percentual": 28.608214678931326
     },
     {
       "horizonte_semanas": 3,
@@ -99,53 +119,70 @@
     {
       "horizonte_semanas": 3,
       "modelo": "ridge",
-      "mae_validacao": 316.88849134797607,
-      "mae_teste": 35.59424055539027,
+      "mae_validacao": 283.05496310697805,
+      "mae_teste": 33.391359388113415,
       "semanas_teste": 94,
-      "selecionado_na_validacao": false,
-      "mae_semanas_altas": 83.36861058582674,
+      "selecionado_na_validacao": true,
+      "mae_semanas_altas": 77.63282471984064,
       "limiar_semanas_altas": 37.10000000000002,
       "quantidade_semanas_altas": 22,
       "mae_por_ano": {
-        "2025": 46.4693088447837,
-        "2026": 22.12987029233173
+        "2025": 40.357678989240625,
+        "2026": 24.76639226290829
       },
       "superou_ingenuo_no_teste": false,
-      "reducao_mae_percentual": -18.647468517967575
+      "reducao_mae_percentual": -11.304531293711383
     },
     {
       "horizonte_semanas": 3,
       "modelo": "floresta_aleatoria",
-      "mae_validacao": 311.92705157986904,
-      "mae_teste": 37.523152505166806,
+      "mae_validacao": 309.66732737226323,
+      "mae_teste": 37.07182255363239,
       "semanas_teste": 94,
-      "selecionado_na_validacao": true,
-      "mae_semanas_altas": 120.96485803557157,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 127.2125451468837,
       "limiar_semanas_altas": 37.10000000000002,
       "quantidade_semanas_altas": 22,
       "mae_por_ano": {
-        "2025": 55.40221349752908,
-        "2026": 15.387172228908739
+        "2025": 56.869343465308035,
+        "2026": 12.560606186795885
       },
       "superou_ingenuo_no_teste": false,
-      "reducao_mae_percentual": -25.07717501722269
+      "reducao_mae_percentual": -23.57274184544129
     },
     {
       "horizonte_semanas": 3,
       "modelo": "svr",
-      "mae_validacao": 330.2660102474283,
-      "mae_teste": 23.796657530076704,
+      "mae_validacao": 316.9124102389679,
+      "mae_teste": 29.10552431321067,
       "semanas_teste": 94,
       "selecionado_na_validacao": false,
-      "mae_semanas_altas": 51.902519871573006,
+      "mae_semanas_altas": 80.96443235159474,
       "limiar_semanas_altas": 37.10000000000002,
       "quantidade_semanas_altas": 22,
       "mae_por_ano": {
-        "2025": 37.38820865695044,
-        "2026": 6.969022801566366
+        "2025": 43.90935947611984,
+        "2026": 10.776966492465986
       },
       "superou_ingenuo_no_teste": true,
-      "reducao_mae_percentual": 20.677808233077652
+      "reducao_mae_percentual": 2.9815856226311035
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "xgboost",
+      "mae_validacao": 313.02900989201606,
+      "mae_teste": 34.88554763793945,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 113.43603324890137,
+      "limiar_semanas_altas": 37.10000000000002,
+      "quantidade_semanas_altas": 22,
+      "mae_por_ano": {
+        "2025": 54.56250916994535,
+        "2026": 10.523594810849143
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -16.28515879313151
     },
     {
       "horizonte_semanas": 4,
@@ -167,53 +204,70 @@
     {
       "horizonte_semanas": 4,
       "modelo": "ridge",
-      "mae_validacao": 342.0836788383826,
-      "mae_teste": 35.961733607481136,
+      "mae_validacao": 297.0688909673843,
+      "mae_teste": 34.33562585805666,
       "semanas_teste": 94,
-      "selecionado_na_validacao": false,
-      "mae_semanas_altas": 83.04135243439136,
+      "selecionado_na_validacao": true,
+      "mae_semanas_altas": 80.6365648592471,
       "limiar_semanas_altas": 37.200000000000045,
       "quantidade_semanas_altas": 21,
       "mae_por_ano": {
-        "2025": 45.28245415430262,
-        "2026": 24.421793882845
+        "2025": 41.148540162227505,
+        "2026": 25.900589100511805
       },
       "superou_ingenuo_no_teste": false,
-      "reducao_mae_percentual": -14.706581577985306
+      "reducao_mae_percentual": -9.519811016536345
     },
     {
       "horizonte_semanas": 4,
       "modelo": "floresta_aleatoria",
-      "mae_validacao": 319.3325304563717,
-      "mae_teste": 45.55388553929804,
+      "mae_validacao": 316.6318930690701,
+      "mae_teste": 50.44774062612568,
       "semanas_teste": 94,
-      "selecionado_na_validacao": true,
-      "mae_semanas_altas": 153.03140299888412,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 177.14573857079037,
       "limiar_semanas_altas": 37.200000000000045,
       "quantidade_semanas_altas": 21,
       "mae_por_ano": {
-        "2025": 68.93578642914807,
-        "2026": 16.604865389959915
+        "2025": 78.20598443634478,
+        "2026": 16.0803911468068
       },
       "superou_ingenuo_no_teste": false,
-      "reducao_mae_percentual": -45.30251919558926
+      "reducao_mae_percentual": -60.91237254346163
     },
     {
       "horizonte_semanas": 4,
       "modelo": "svr",
-      "mae_validacao": 330.72577612254474,
-      "mae_teste": 25.316125219303434,
+      "mae_validacao": 320.89385446871114,
+      "mae_teste": 29.379596706635752,
       "semanas_teste": 94,
       "selecionado_na_validacao": false,
-      "mae_semanas_altas": 60.96735379596839,
+      "mae_semanas_altas": 84.5192477754071,
       "limiar_semanas_altas": 37.200000000000045,
       "quantidade_semanas_altas": 21,
       "mae_por_ano": {
-        "2025": 39.97350633629443,
-        "2026": 7.168891455409824
+        "2025": 44.39721272395126,
+        "2026": 10.78635782805465
       },
       "superou_ingenuo_no_teste": true,
-      "reducao_mae_percentual": 19.2495496907186
+      "reducao_mae_percentual": 6.288357976798073
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "xgboost",
+      "mae_validacao": 319.62514875352997,
+      "mae_teste": 44.13372802734375,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 150.29926063900902,
+      "limiar_semanas_altas": 37.200000000000045,
+      "quantidade_semanas_altas": 21,
+      "mae_por_ano": {
+        "2025": 69.80481397188626,
+        "2026": 12.350467363993326
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -40.772664898890824
     }
   ],
   "janelas": [
@@ -324,6 +378,206 @@
       "ultimo_alvo_disponivel_em": "2024-07-07",
       "exemplos_treino": 693,
       "exemplos_validacao": 18
+    }
+  ],
+  "ajuste_parametros": [
+    {
+      "horizonte_semanas": 2,
+      "modelo": "ridge",
+      "melhores_parametros": {
+        "regressor__alpha": 1000.0
+      },
+      "mae_validacao_interna": 8.021653606564348,
+      "tempo_ajuste_segundos": 0.11,
+      "combinacoes_avaliadas": 4,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-11-13",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 2,
+      "modelo": "floresta_aleatoria",
+      "melhores_parametros": {
+        "max_depth": 4,
+        "max_features": 0.8,
+        "min_samples_leaf": 3,
+        "n_estimators": 100
+      },
+      "mae_validacao_interna": 7.993931010403817,
+      "tempo_ajuste_segundos": 4.487,
+      "combinacoes_avaliadas": 8,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-11-13",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 2,
+      "modelo": "svr",
+      "melhores_parametros": {
+        "regressor__C": 10.0,
+        "regressor__epsilon": 1.0,
+        "regressor__gamma": 0.01
+      },
+      "mae_validacao_interna": 5.465425529078934,
+      "tempo_ajuste_segundos": 0.523,
+      "combinacoes_avaliadas": 6,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-11-13",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 2,
+      "modelo": "xgboost",
+      "melhores_parametros": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "n_estimators": 100,
+        "reg_lambda": 10.0,
+        "subsample": 1.0
+      },
+      "mae_validacao_interna": 7.574952443440755,
+      "tempo_ajuste_segundos": 1.402,
+      "combinacoes_avaliadas": 8,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-11-13",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "ridge",
+      "melhores_parametros": {
+        "regressor__alpha": 1000.0
+      },
+      "mae_validacao_interna": 8.361540409860744,
+      "tempo_ajuste_segundos": 0.082,
+      "combinacoes_avaliadas": 4,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-11-06",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "floresta_aleatoria",
+      "melhores_parametros": {
+        "max_depth": 4,
+        "max_features": 1.0,
+        "min_samples_leaf": 3,
+        "n_estimators": 100
+      },
+      "mae_validacao_interna": 8.562565572807259,
+      "tempo_ajuste_segundos": 4.519,
+      "combinacoes_avaliadas": 8,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-11-06",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "svr",
+      "melhores_parametros": {
+        "regressor__C": 10.0,
+        "regressor__epsilon": 1.0,
+        "regressor__gamma": 0.01
+      },
+      "mae_validacao_interna": 5.556761983161998,
+      "tempo_ajuste_segundos": 0.46,
+      "combinacoes_avaliadas": 6,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-11-06",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "xgboost",
+      "melhores_parametros": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "reg_lambda": 10.0,
+        "subsample": 0.8
+      },
+      "mae_validacao_interna": 8.741931120554606,
+      "tempo_ajuste_segundos": 0.915,
+      "combinacoes_avaliadas": 8,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-11-06",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "ridge",
+      "melhores_parametros": {
+        "regressor__alpha": 1000.0
+      },
+      "mae_validacao_interna": 8.55487648792304,
+      "tempo_ajuste_segundos": 0.09,
+      "combinacoes_avaliadas": 4,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-10-30",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "floresta_aleatoria",
+      "melhores_parametros": {
+        "max_depth": 4,
+        "max_features": 1.0,
+        "min_samples_leaf": 3,
+        "n_estimators": 100
+      },
+      "mae_validacao_interna": 8.971873981881695,
+      "tempo_ajuste_segundos": 4.441,
+      "combinacoes_avaliadas": 8,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-10-30",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "svr",
+      "melhores_parametros": {
+        "regressor__C": 10.0,
+        "regressor__epsilon": 1.0,
+        "regressor__gamma": 0.01
+      },
+      "mae_validacao_interna": 5.654152981164046,
+      "tempo_ajuste_segundos": 0.463,
+      "combinacoes_avaliadas": 6,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-10-30",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "xgboost",
+      "melhores_parametros": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "reg_lambda": 10.0,
+        "subsample": 1.0
+      },
+      "mae_validacao_interna": 9.350740273793539,
+      "tempo_ajuste_segundos": 0.929,
+      "combinacoes_avaliadas": 8,
+      "janelas_internas": 3,
+      "metodo": "GridSearchCV",
+      "ultima_emissao_desenvolvimento": "2022-10-30",
+      "ultimo_alvo_disponivel_em": "2023-01-01"
     }
   ]
 }

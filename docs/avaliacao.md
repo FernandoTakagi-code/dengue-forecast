@@ -4,11 +4,35 @@ Variáveis: últimas contagens disponíveis, defasagens de 1 a 51 semanas,
 médias móveis de 4, 8 e 12 semanas, variação de quatro semanas e calendário
 cíclico. Não há clima futuro nem indicadores revisados de nowcasting nas entradas.
 
-Modelos fixados: ingênuo, Ridge com normalização e alpha=10, floresta aleatória
-com 200 árvores e folhas de no mínimo cinco amostras, SVR RBF com normalização,
-C=100 e epsilon=1. A normalização é ajustada dentro do treino de cada janela.
-Não há escolha de parâmetros com dados de teste. Valores negativos são truncados
-em zero igualmente para todos os modelos.
+## Experimento inicial preservado
+
+Os primeiros resultados com parâmetros fixos estão em
+`relatorios/experimento_inicial/`. Ridge foi selecionado para duas semanas e
+floresta aleatória para três e quatro; nenhum dos selecionados venceu o ingênuo
+no teste. Esses resultados não foram apagados.
+
+## Experimento atual: Grid Search
+
+Inspirado no projeto de classificação do autor, agora em arquivos `.py`, sem
+notebook. Os candidatos são ingênuo, Ridge, Random Forest Regressor, SVR com
+kernel RBF e XGBoost Regressor. SVR é a aplicação da SVM à previsão numérica.
+
+`GridSearchCV` testa **todas** as combinações de uma grade explícita em
+`aplicacao/ajuste_modelos.py`: quatro para Ridge, oito para Random Forest, seis
+para SVR e oito para XGBoost, em cada horizonte. O ingênuo não tem parâmetros.
+A busca usa apenas desenvolvimento anterior a 2023, com três divisões
+`TimeSeriesSplit` de 52 semanas e intervalo de expurgo igual ao horizonte mais
+cinco semanas. Testes verificam a disponibilidade dos alvos em cada divisão.
+
+A normalização de Ridge e SVR é ajustada dentro do treino de cada divisão, em
+um `Pipeline`. Grade, melhores parâmetros, número de combinações e tempo de
+ajuste ficam no relatório JSON. Valores negativos são truncados em zero, também
+no cálculo do MAE usado pela busca.
+
+**O teste de 2025–2026 já foi consultado no experimento inicial.** Esta versão
+ampliada é um experimento adicional; o relatório marca `teste_final_intocado=false`.
+A busca não usa o teste, mas esse período já não é uma confirmação independente
+de todas as decisões de desenvolvimento. Não será apresentado como tal.
 
 Validação com quatro janelas semestrais em 2023 e 2024. Cada janela usa treino
 expansivo anterior, com expurgo de alvos que ainda não teriam maturado pelo

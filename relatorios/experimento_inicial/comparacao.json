@@ -1,0 +1,329 @@
+{
+  "natureza": "Exploratório retrospectivo em dados revisados; não valida desempenho em tempo real.",
+  "disponibilidade_historica_comprovada": false,
+  "coletado_em": "2026-12-22T20:59:31.330638+00:00",
+  "sha256_fonte": "2d24ee199003274af0743b8253a7d8197c54ea6db521de1beaef2f92b5789e68",
+  "inicio_teste": "2025-01-05",
+  "fim_emissoes_teste": "2026-10-18",
+  "atraso_semanas": 4,
+  "semente": 42,
+  "versao_sklearn": "1.10.0",
+  "criterio_selecao": "Menor MAE agregado nas quatro janelas de validação; teste não seleciona.",
+  "padrao_servico": "ingenuo; modelos selecionados disponíveis somente no modo exploratório",
+  "resultados": [
+    {
+      "horizonte_semanas": 2,
+      "modelo": "ingenuo",
+      "mae_validacao": 337.8888888888889,
+      "mae_teste": 27.340425531914892,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 61.21739130434783,
+      "limiar_semanas_altas": 37.0,
+      "quantidade_semanas_altas": 23,
+      "mae_por_ano": {
+        "2025": 42.88461538461539,
+        "2026": 8.095238095238095
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": 0.0
+    },
+    {
+      "horizonte_semanas": 2,
+      "modelo": "ridge",
+      "mae_validacao": 300.6399615786422,
+      "mae_teste": 34.645988014801446,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": true,
+      "mae_semanas_altas": 86.41020648409963,
+      "limiar_semanas_altas": 37.0,
+      "quantidade_semanas_altas": 23,
+      "mae_por_ano": {
+        "2025": 47.639391874165696,
+        "2026": 18.558916569874285
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -26.72073437320374
+    },
+    {
+      "horizonte_semanas": 2,
+      "modelo": "floresta_aleatoria",
+      "mae_validacao": 307.4505936079677,
+      "mae_teste": 36.10897343285749,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 113.0378296163424,
+      "limiar_semanas_altas": 37.0,
+      "quantidade_semanas_altas": 23,
+      "mae_por_ano": {
+        "2025": 55.745024037746546,
+        "2026": 11.797672683947214
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -32.07173162212467
+    },
+    {
+      "horizonte_semanas": 2,
+      "modelo": "svr",
+      "mae_validacao": 331.38233373701553,
+      "mae_teste": 21.53250684814945,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 44.04003997918493,
+      "limiar_semanas_altas": 37.0,
+      "quantidade_semanas_altas": 23,
+      "mae_por_ano": {
+        "2025": 33.956686311460416,
+        "2026": 6.150189417383496
+      },
+      "superou_ingenuo_no_teste": true,
+      "reducao_mae_percentual": 21.242971061243257
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "ingenuo",
+      "mae_validacao": 380.8775510204082,
+      "mae_teste": 30.0,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 66.68181818181819,
+      "limiar_semanas_altas": 37.10000000000002,
+      "quantidade_semanas_altas": 22,
+      "mae_por_ano": {
+        "2025": 46.75,
+        "2026": 9.261904761904763
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": 0.0
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "ridge",
+      "mae_validacao": 316.88849134797607,
+      "mae_teste": 35.59424055539027,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 83.36861058582674,
+      "limiar_semanas_altas": 37.10000000000002,
+      "quantidade_semanas_altas": 22,
+      "mae_por_ano": {
+        "2025": 46.4693088447837,
+        "2026": 22.12987029233173
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -18.647468517967575
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "floresta_aleatoria",
+      "mae_validacao": 311.92705157986904,
+      "mae_teste": 37.523152505166806,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": true,
+      "mae_semanas_altas": 120.96485803557157,
+      "limiar_semanas_altas": 37.10000000000002,
+      "quantidade_semanas_altas": 22,
+      "mae_por_ano": {
+        "2025": 55.40221349752908,
+        "2026": 15.387172228908739
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -25.07717501722269
+    },
+    {
+      "horizonte_semanas": 3,
+      "modelo": "svr",
+      "mae_validacao": 330.2660102474283,
+      "mae_teste": 23.796657530076704,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 51.902519871573006,
+      "limiar_semanas_altas": 37.10000000000002,
+      "quantidade_semanas_altas": 22,
+      "mae_por_ano": {
+        "2025": 37.38820865695044,
+        "2026": 6.969022801566366
+      },
+      "superou_ingenuo_no_teste": true,
+      "reducao_mae_percentual": 20.677808233077652
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "ingenuo",
+      "mae_validacao": 425.78350515463916,
+      "mae_teste": 31.351063829787233,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 68.95238095238095,
+      "limiar_semanas_altas": 37.200000000000045,
+      "quantidade_semanas_altas": 21,
+      "mae_por_ano": {
+        "2025": 48.90384615384615,
+        "2026": 9.619047619047619
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": 0.0
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "ridge",
+      "mae_validacao": 342.0836788383826,
+      "mae_teste": 35.961733607481136,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 83.04135243439136,
+      "limiar_semanas_altas": 37.200000000000045,
+      "quantidade_semanas_altas": 21,
+      "mae_por_ano": {
+        "2025": 45.28245415430262,
+        "2026": 24.421793882845
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -14.706581577985306
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "floresta_aleatoria",
+      "mae_validacao": 319.3325304563717,
+      "mae_teste": 45.55388553929804,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": true,
+      "mae_semanas_altas": 153.03140299888412,
+      "limiar_semanas_altas": 37.200000000000045,
+      "quantidade_semanas_altas": 21,
+      "mae_por_ano": {
+        "2025": 68.93578642914807,
+        "2026": 16.604865389959915
+      },
+      "superou_ingenuo_no_teste": false,
+      "reducao_mae_percentual": -45.30251919558926
+    },
+    {
+      "horizonte_semanas": 4,
+      "modelo": "svr",
+      "mae_validacao": 330.72577612254474,
+      "mae_teste": 25.316125219303434,
+      "semanas_teste": 94,
+      "selecionado_na_validacao": false,
+      "mae_semanas_altas": 60.96735379596839,
+      "limiar_semanas_altas": 37.200000000000045,
+      "quantidade_semanas_altas": 21,
+      "mae_por_ano": {
+        "2025": 39.97350633629443,
+        "2026": 7.168891455409824
+      },
+      "superou_ingenuo_no_teste": true,
+      "reducao_mae_percentual": 19.2495496907186
+    }
+  ],
+  "janelas": [
+    {
+      "horizonte_semanas": 2,
+      "inicio_validacao": "2023-01-01",
+      "fim_validacao": "2023-06-25",
+      "ultimo_alvo_treino": "2022-11-27",
+      "ultimo_alvo_disponivel_em": "2023-01-01",
+      "exemplos_treino": 616,
+      "exemplos_validacao": 26
+    },
+    {
+      "horizonte_semanas": 2,
+      "inicio_validacao": "2023-07-02",
+      "fim_validacao": "2023-12-31",
+      "ultimo_alvo_treino": "2023-05-28",
+      "ultimo_alvo_disponivel_em": "2023-07-02",
+      "exemplos_treino": 642,
+      "exemplos_validacao": 27
+    },
+    {
+      "horizonte_semanas": 2,
+      "inicio_validacao": "2024-01-07",
+      "fim_validacao": "2024-06-30",
+      "ultimo_alvo_treino": "2023-12-03",
+      "ultimo_alvo_disponivel_em": "2024-01-07",
+      "exemplos_treino": 669,
+      "exemplos_validacao": 26
+    },
+    {
+      "horizonte_semanas": 2,
+      "inicio_validacao": "2024-07-07",
+      "fim_validacao": "2024-11-17",
+      "ultimo_alvo_treino": "2024-06-02",
+      "ultimo_alvo_disponivel_em": "2024-07-07",
+      "exemplos_treino": 695,
+      "exemplos_validacao": 20
+    },
+    {
+      "horizonte_semanas": 3,
+      "inicio_validacao": "2023-01-01",
+      "fim_validacao": "2023-06-25",
+      "ultimo_alvo_treino": "2022-11-27",
+      "ultimo_alvo_disponivel_em": "2023-01-01",
+      "exemplos_treino": 615,
+      "exemplos_validacao": 26
+    },
+    {
+      "horizonte_semanas": 3,
+      "inicio_validacao": "2023-07-02",
+      "fim_validacao": "2023-12-31",
+      "ultimo_alvo_treino": "2023-05-28",
+      "ultimo_alvo_disponivel_em": "2023-07-02",
+      "exemplos_treino": 641,
+      "exemplos_validacao": 27
+    },
+    {
+      "horizonte_semanas": 3,
+      "inicio_validacao": "2024-01-07",
+      "fim_validacao": "2024-06-30",
+      "ultimo_alvo_treino": "2023-12-03",
+      "ultimo_alvo_disponivel_em": "2024-01-07",
+      "exemplos_treino": 668,
+      "exemplos_validacao": 26
+    },
+    {
+      "horizonte_semanas": 3,
+      "inicio_validacao": "2024-07-07",
+      "fim_validacao": "2024-11-10",
+      "ultimo_alvo_treino": "2024-06-02",
+      "ultimo_alvo_disponivel_em": "2024-07-07",
+      "exemplos_treino": 694,
+      "exemplos_validacao": 19
+    },
+    {
+      "horizonte_semanas": 4,
+      "inicio_validacao": "2023-01-01",
+      "fim_validacao": "2023-06-25",
+      "ultimo_alvo_treino": "2022-11-27",
+      "ultimo_alvo_disponivel_em": "2023-01-01",
+      "exemplos_treino": 614,
+      "exemplos_validacao": 26
+    },
+    {
+      "horizonte_semanas": 4,
+      "inicio_validacao": "2023-07-02",
+      "fim_validacao": "2023-12-31",
+      "ultimo_alvo_treino": "2023-05-28",
+      "ultimo_alvo_disponivel_em": "2023-07-02",
+      "exemplos_treino": 640,
+      "exemplos_validacao": 27
+    },
+    {
+      "horizonte_semanas": 4,
+      "inicio_validacao": "2024-01-07",
+      "fim_validacao": "2024-06-30",
+      "ultimo_alvo_treino": "2023-12-03",
+      "ultimo_alvo_disponivel_em": "2024-01-07",
+      "exemplos_treino": 667,
+      "exemplos_validacao": 26
+    },
+    {
+      "horizonte_semanas": 4,
+      "inicio_validacao": "2024-07-07",
+      "fim_validacao": "2024-11-03",
+      "ultimo_alvo_treino": "2024-06-02",
+      "ultimo_alvo_disponivel_em": "2024-07-07",
+      "exemplos_treino": 693,
+      "exemplos_validacao": 18
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dengue: coletar dados oficiais",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "previsao_dengue", "coletar"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PYTHONUTF8": "1" } },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dengue: treinar e comparar com Grid Search",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["scripts/treinar_modelos.py"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PYTHONUTF8": "1" } },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dengue: executar testes",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "pytest", "-q"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dengue: iniciar API Python",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "uvicorn", "previsao_dengue.api.servidor:aplicacao", "--reload", "--port", "8000"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -23,7 +23,8 @@ uv sync --extra dev --locked
 1. Estrutura e documentação.
 2. Coleta do InfoDengue, inspeção dos campos e histórico datado.
 3. Referência ingênua: repetir o último valor conhecido.
-4. Comparar Ridge, Random Forest e SVR, separadamente em 2, 3 e 4 semanas.
+4. Comparar Ridge, Random Forest, SVR e XGBoost com Grid Search temporal,
+   separadamente em 2, 3 e 4 semanas.
 5. Salvar modelos e expor `POST /predict`.
 6. Testar dados, limites temporais e contrato HTTP.
 7. Integração com Node em branch separada, com tempo limite e erro controlado.
@@ -73,6 +74,8 @@ médias móveis anteriores ao corte e sazonalidade conhecida pelo calendário.
 
 ```powershell
 .venv/Scripts/python -m previsao_dengue treinar --copia $copia
+# Ou, no terminal do VS Code, usar a coleta mais recente:
+.venv/Scripts/python scripts/treinar_modelos.py
 ```
 
 Veja [os resultados reais](relatorios/comparacao.md) e o
@@ -81,6 +84,17 @@ auditoria das janelas e métricas por ano; `previsoes_teste.csv` permite conferi
 cada erro. `artifacts/previsao.joblib` guarda o modelo selecionado por horizonte,
 o histórico da coleta e a versão das bibliotecas. É gerado localmente e não é
 enviado ao GitHub.
+
+### Executar no VS Code
+
+Abra esta pasta, selecione o interpretador `.venv/Scripts/python.exe` e use
+**Terminal → Executar Tarefa**. As tarefas de coleta, treino com Grid Search,
+testes e API estão em `.vscode/tasks.json`. Não há notebook: o experimento
+executa os mesmos módulos Python utilizados pelo serviço.
+
+O ajuste dos parâmetros está em `aplicacao/ajuste_modelos.py`; a comparação e
+o salvamento estão em `aplicacao/treinamento.py`. Um `Pipeline` mantém a
+normalização junto ao modelo, evitando ajustar a escala com a validação.
 
 ## Segurança e Git
 
