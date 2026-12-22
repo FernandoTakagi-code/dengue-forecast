@@ -1,0 +1,28 @@
+name: Testes e qualidade
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Python 3.12 - dados, datas e API
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter codigo
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar gerenciador com versao fixada
+        run: python -m pip install uv==0.14.0
+      - name: Instalar dependencias travadas
+        run: uv sync --locked --extra dev
+      - name: Verificar estilo
+        run: uv run --no-sync ruff check src tests scripts
+      - name: Executar testes sem internet e sem banco
+        run: uv run --no-sync pytest -q -W error::DeprecationWarning
