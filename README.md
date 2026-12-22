@@ -96,6 +96,10 @@ O ajuste dos parâmetros está em `aplicacao/ajuste_modelos.py`; a comparação 
 o salvamento estão em `aplicacao/treinamento.py`. Um `Pipeline` mantém a
 normalização junto ao modelo, evitando ajustar a escala com a validação.
 
+As versões exatas estão em `uv.lock`. NumPy fica abaixo de 2.4 por compatibilidade
+com as operações temporais de pandas 2.x; os testes tratam avisos de descontinuação
+como falhas para detectar mudanças de comportamento.
+
 ## Segurança e Git
 
 Dados brutos, modelos binários, `.env` e dependências locais ficam fora do Git.
