@@ -43,6 +43,20 @@ Snapshots (cópias datadas) permitem auditoria e avaliação prospectiva futura.
 O serviço não substitui avaliação epidemiológica nem gera alertas médicos.
 Não será declarada superioridade ao ingênuo sem evidência por horizonte.
 
+## Coleta e exploração
+
+```powershell
+.venv/Scripts/python -m previsao_dengue coletar
+.venv/Scripts/python -m pytest -q
+```
+
+O comando cria uma cópia datada em `data/raw/` e um relatório publicável em
+`relatorios/exploracao.json`. A coleta de 22/12/2026 contém 885 semanas, de
+03/01/2010 a 13/12/2026. A regra de atraso utiliza contagens até 15/11/2026.
+Esses valores descrevem essa coleta; novas consultas podem conter revisões.
+
+Veja [arquitetura](docs/arquitetura.md) e [metodologia dos dados](docs/dados.md).
+
 ## Segurança e Git
 
 Dados brutos, modelos binários, `.env` e dependências locais ficam fora do Git.
