@@ -16,3 +16,6 @@ dist/
 build/
 *.log
 .DS_Store
+/data/v2/
+/artifacts/v2/
+/catboost_info/
