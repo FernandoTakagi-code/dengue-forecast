@@ -1,5 +1,13 @@
 # Dengue Forecast · Mogi das Cruzes
 
+## V2 em avaliação
+
+**[Abra o guia da V2 no VS Code](docs/v2.md)** para executar as quatro tarefas, conferir os 27 candidatos e acompanhar a primeira emissão prospectiva. O Ridge da V2 teve erro menor que o ingênuo em dois dos três horizontes no agregado de 2025–2026. Perdeu nos três em 2026 isoladamente. A API continua com o padrão da [V1 preservada](https://github.com/FernandoTakagi-code/dengue-forecast/tree/v1.0.0).
+
+As seções seguintes descrevem a V1. Para trabalhar na V2, mantenha os extras de pesquisa e redes instalados com `uv sync --locked --extra dev --extra pesquisa --extra redes`.
+
+## Serviço V1
+
 [![Testes e qualidade](https://github.com/FernandoTakagi-code/dengue-forecast/actions/workflows/verificacoes.yml/badge.svg)](https://github.com/FernandoTakagi-code/dengue-forecast/actions/workflows/verificacoes.yml)
 
 Serviço de previsão de **casos notificados de dengue** para Mogi das Cruzes,
