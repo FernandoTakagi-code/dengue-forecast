@@ -2,12 +2,14 @@
 
 import json
 from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
-from pathlib import Path
 from hashlib import sha256
 from io import BytesIO
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
 import httpx
 import pandas as pd
+
 from previsao_dengue.dominio.semanas import inicio_semana
 from previsao_dengue.infraestrutura.fonte_infodengue import ENDERECO_FONTE
 
@@ -59,7 +61,10 @@ def coletar():
             resposta = cliente.get(url, params=parametros)
             resposta.raise_for_status()
             (pasta / nome).write_bytes(resposta.content)
-            fontes[nome] = dict(url=str(resposta.url), sha256=sha256(resposta.content).hexdigest())
+            fontes[nome] = {
+                "url": str(resposta.url),
+                "sha256": sha256(resposta.content).hexdigest(),
+            }
             return resposta.content
 
         for codigo, cidade in CIDADES.items():
@@ -91,7 +96,9 @@ def coletar():
         )
     (pasta / "origem.json").write_text(
         json.dumps(
-            dict(coleta=datetime.now(FUSO).isoformat(), fontes=fontes), ensure_ascii=False, indent=2
+            {"coleta": datetime.now(FUSO).isoformat(), "fontes": fontes},
+            ensure_ascii=False,
+            indent=2,
         ),
         encoding="utf8",
     )

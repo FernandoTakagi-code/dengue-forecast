@@ -2,8 +2,10 @@
 
 import json
 from hashlib import sha256
+
 import numpy as np
 import pandas as pd
+
 from .coleta import BASE, CIDADES, conferir
 
 

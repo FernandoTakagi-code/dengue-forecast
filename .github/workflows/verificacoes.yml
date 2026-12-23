@@ -21,7 +21,9 @@ jobs:
       - name: Instalar gerenciador com versao fixada
         run: python -m pip install uv==0.14.0
       - name: Instalar dependencias travadas
-        run: uv sync --locked --extra dev
+        run: uv sync --locked --extra dev --extra pesquisa --extra redes
+      - name: Conferir treinamento da V2
+        run: uv run --no-sync python -c "import previsao_dengue.v2.experimento"
       - name: Verificar estilo
         run: uv run --no-sync ruff check src tests scripts
       - name: Executar testes sem internet e sem banco
