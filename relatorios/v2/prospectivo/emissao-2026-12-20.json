@@ -1,0 +1,68 @@
+{
+  "semana": "2026-12-20",
+  "emitida_em": "2026-12-22T21:16:16.425020-03:00",
+  "origem": {
+    "coleta": "2026-12-22T21:10:33.661952-03:00",
+    "fontes": {
+      "3530607.csv": {
+        "url": "https://info.dengue.mat.br/api/alertcity?geocode=3530607&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2010&ey_end=2026",
+        "sha256": "2d24ee199003274af0743b8253a7d8197c54ea6db521de1beaef2f92b5789e68"
+      },
+      "3503901.csv": {
+        "url": "https://info.dengue.mat.br/api/alertcity?geocode=3503901&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2010&ey_end=2026",
+        "sha256": "0f97046a0a3cf67ec18794a52d25667d19d9c5407b93c3c49ef81cc005660a25"
+      },
+      "3506607.csv": {
+        "url": "https://info.dengue.mat.br/api/alertcity?geocode=3506607&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2010&ey_end=2026",
+        "sha256": "2bd8759ac4e5dbf5067e542e6c2998b7701d7d3b014870dfa3db8e2557d6caad"
+      },
+      "3518305.csv": {
+        "url": "https://info.dengue.mat.br/api/alertcity?geocode=3518305&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2010&ey_end=2026",
+        "sha256": "62d724e8668ff028d9befcfcd2a2dc00c1b61517170848ba3cd95e1e8fac13b7"
+      },
+      "3523107.csv": {
+        "url": "https://info.dengue.mat.br/api/alertcity?geocode=3523107&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2010&ey_end=2026",
+        "sha256": "ac3c134b63864f1aa66aa474aad8e132712759972dd716e84598afcaf091d6c3"
+      },
+      "3539806.csv": {
+        "url": "https://info.dengue.mat.br/api/alertcity?geocode=3539806&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2010&ey_end=2026",
+        "sha256": "1ed3c64dffb1290b85816e45acae408f085861c9f6e7c6fd2ca74508b53efa25"
+      },
+      "3545001.csv": {
+        "url": "https://info.dengue.mat.br/api/alertcity?geocode=3545001&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2010&ey_end=2026",
+        "sha256": "02b237a7a973e24eb75888a9d2a646119dfd6812f32dde5aa38daec916fa7968"
+      },
+      "3552502.csv": {
+        "url": "https://info.dengue.mat.br/api/alertcity?geocode=3552502&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2010&ey_end=2026",
+        "sha256": "d38725808567d791375ed56178307664046e3ead1589e282d1b6d7fe55b896c8"
+      },
+      "chuva.json": {
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-23.52&longitude=-46.19&start_date=2010-01-03&end_date=2026-12-12&daily=precipitation_sum&timezone=America%2FSao_Paulo",
+        "sha256": "c8ce0eab3c1725aa35843e0a1beea7794664af28f17a952cbc333f1574f7a6d4"
+      }
+    }
+  },
+  "previsoes": [
+    {
+      "horizonte": 2,
+      "alvo": "2027-01-03",
+      "modelo": "ridge",
+      "previsto": 52.49369921238358,
+      "ingenuo": 13
+    },
+    {
+      "horizonte": 3,
+      "alvo": "2027-01-10",
+      "modelo": "ridge",
+      "previsto": 56.620608954618696,
+      "ingenuo": 13
+    },
+    {
+      "horizonte": 4,
+      "alvo": "2027-01-17",
+      "modelo": "ridge",
+      "previsto": 61.37536432113014,
+      "ingenuo": 13
+    }
+  ]
+}
